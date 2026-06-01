@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SINVESCO · Proposta de Trabalho 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Nunito:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<style>
+:root {
+  --ink:#0F0F0D;--ink2:#181816;--ink3:#222220;--ink4:#2C2C28;
+  --gold:#C8A84B;--gold2:#E2C876;--gold3:#8B6E2A;--goldfade:rgba(200,168,75,0.12);
+  --cream:#F4EFE6;--cream2:#E8E0D0;--dim:#7A7060;
+  --green:#3D9970;--green2:#52C99A;
+  --line:rgba(200,168,75,0.18);--line2:rgba(200,168,75,0.08);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--ink);
+  color:var(--cream);
+  font-family:'Nunito',sans-serif;
+  font-size:17px;
+  line-height:1.85;
+  overflow-x:hidden;
+}
+
+/* ── BOTÃO PDF ── */
+.pdf-btn-wrap{
+  position:fixed;
+  bottom:32px;right:32px;
+  z-index:999;
+}
+.pdf-btn{
+  display:flex;align-items:center;gap:10px;
+  background:var(--gold);
+  color:var(--ink);
+  font-family:'Nunito',sans-serif;
+  font-weight:800;
+  font-size:14px;
+  padding:14px 24px;
+  border:none;cursor:pointer;
+  box-shadow:0 8px 32px rgba(0,0,0,0.4);
+  transition:background .2s,transform .2s;
+  letter-spacing:.5px;
+}
+.pdf-btn:hover{background:var(--gold2);transform:translateY(-2px);}
+.pdf-btn svg{width:18px;height:18px;fill:var(--ink);}
+
+/* ── CAPA ── */
+.cover{
+  min-height:100vh;
+  display:flex;flex-direction:column;justify-content:space-between;
+  position:relative;overflow:hidden;
+  background:linear-gradient(150deg,#0F0F0D 0%,#1A1A14 60%,#0F0F0D 100%);
+}
+.cover-grid{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(200,168,75,0.05) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(200,168,75,0.05) 1px,transparent 1px);
+  background-size:72px 72px;
+}
+.cover-glow{
+  position:absolute;
+  top:-20%;right:-10%;
+  width:70%;height:80%;
+  background:radial-gradient(ellipse,rgba(200,168,75,0.1) 0%,transparent 65%);
+}
+.cover-bar{position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,transparent,var(--gold),var(--gold2),transparent);}
+
+.cover-main{
+  position:relative;z-index:1;
+  padding:80px 80px 40px;
+  flex:1;display:flex;flex-direction:column;justify-content:center;
+}
+.cover-tag{
+  display:inline-flex;align-items:center;gap:10px;
+  border:1px solid rgba(200,168,75,.3);
+  padding:8px 18px;
+  font-family:'Fira Code',monospace;
+  font-size:12px;letter-spacing:2px;
+  color:var(--gold);text-transform:uppercase;
+  margin-bottom:52px;width:fit-content;
+}
+.cover-tag::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--gold);animation:pulse 2s ease-in-out infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.2;}}
+
+.cover-title{
+  font-family:'Lora',serif;
+  font-size:clamp(52px,8vw,100px);
+  font-weight:700;
+  line-height:.9;
+  letter-spacing:-2px;
+  margin-bottom:32px;
+}
+.cover-title .t1{display:block;color:var(--cream);}
+.cover-title .t2{display:block;color:var(--gold);font-style:italic;}
+.cover-title .t3{display:block;color:var(--dim);font-family:'Nunito',sans-serif;font-size:.32em;font-weight:600;letter-spacing:1px;margin-top:16px;font-style:normal;line-height:1.5;}
+
+.cover-desc{
+  font-size:18px;color:var(--dim);
+  max-width:560px;line-height:1.7;
+  margin-bottom:52px;
+}
+.cover-chips{display:flex;gap:12px;flex-wrap:wrap;}
+.chip{
+  border:1px solid var(--line);
+  padding:9px 20px;
+  font-family:'Fira Code',monospace;
+  font-size:12px;letter-spacing:.5px;color:var(--dim);
+}
+.chip strong{color:var(--gold);}
+
+.cover-foot{
+  position:relative;z-index:1;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:28px 80px;
+  border-top:1px solid var(--line2);
+}
+.cover-logo{font-family:'Lora',serif;font-size:28px;font-weight:700;letter-spacing:5px;color:var(--gold);}
+.cover-info{font-family:'Fira Code',monospace;font-size:11px;color:var(--dim);letter-spacing:1px;text-align:right;line-height:1.9;}
+
+/* ── SEÇÕES ── */
+.section{max-width:1020px;margin:0 auto;padding:80px 80px;}
+.section-alt{background:var(--ink2);border-top:1px solid var(--line2);border-bottom:1px solid var(--line2);}
+
+.sec-tag{display:flex;align-items:center;gap:16px;margin-bottom:16px;}
+.sec-n{font-family:'Fira Code',monospace;font-size:12px;letter-spacing:3px;color:var(--gold3);}
+.sec-line{flex:0 0 40px;height:1px;background:var(--line);}
+.sec-name{font-family:'Fira Code',monospace;font-size:12px;letter-spacing:3px;color:var(--gold);text-transform:uppercase;}
+
+h2{
+  font-family:'Lora',serif;
+  font-size:clamp(32px,4.5vw,54px);
+  font-weight:700;line-height:1.1;letter-spacing:-.5px;
+  margin-bottom:40px;
+}
+h2 em{font-style:italic;color:var(--gold);}
+
+/* ── LÓGICA ── */
+.logica{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:0;margin-bottom:0;}
+.logica-card{background:var(--ink3);padding:36px 30px;}
+.logica-arr{display:flex;align-items:center;justify-content:center;padding:0 12px;color:var(--gold3);font-size:24px;}
+.logica-num{font-family:'Lora',serif;font-size:52px;font-weight:700;color:var(--goldfade);color:rgba(200,168,75,0.1);line-height:1;margin-bottom:12px;}
+.logica-icon{font-size:32px;margin-bottom:14px;}
+.logica-title{font-family:'Lora',serif;font-size:20px;font-weight:700;margin-bottom:10px;}
+.logica-body{font-size:15.5px;color:var(--dim);line-height:1.7;}
+
+/* ── NÚMEROS ── */
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--line2);margin-top:40px;}
+.num-box{background:var(--ink2);padding:36px 28px;text-align:center;}
+.num-val{font-family:'Lora',serif;font-size:52px;font-weight:700;color:var(--gold);line-height:1;}
+.num-val.g{color:var(--green2);}
+.num-lbl{font-size:14px;color:var(--dim);margin-top:8px;line-height:1.5;font-weight:600;}
+
+/* ── ESCOPO ── */
+.escopo-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--line2);}
+.escopo-box{background:var(--ink2);padding:40px 36px;}
+.escopo-label{font-family:'Fira Code',monospace;font-size:12px;letter-spacing:2px;color:var(--gold);text-transform:uppercase;margin-bottom:24px;display:flex;align-items:center;gap:10px;}
+.escopo-label::after{content:'';flex:1;height:1px;background:var(--line);}
+.escopo-items{display:flex;flex-direction:column;gap:14px;}
+.escopo-item{display:flex;gap:16px;align-items:flex-start;}
+.escopo-dot{width:8px;height:8px;border-radius:50%;background:var(--gold);flex-shrink:0;margin-top:8px;}
+.escopo-dot.sinv{background:var(--green2);}
+.escopo-text{font-size:16px;color:var(--cream2);line-height:1.6;}
+.escopo-sub{font-size:13px;color:var(--dim);margin-top:3px;}
+
+/* ── TAREFAS ── */
+.tarefas{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--line2);margin-bottom:40px;}
+.tarefa{background:var(--ink2);padding:36px 30px;position:relative;overflow:hidden;}
+.tarefa.destaque{border-top:3px solid var(--gold);}
+.tarefa-num{font-family:'Lora',serif;font-size:80px;font-weight:700;color:rgba(200,168,75,0.06);position:absolute;bottom:-10px;right:16px;line-height:1;}
+.tarefa-tag{font-family:'Fira Code',monospace;font-size:11px;letter-spacing:2px;color:var(--gold3);text-transform:uppercase;margin-bottom:14px;}
+.tarefa-title{font-family:'Lora',serif;font-size:22px;font-weight:700;margin-bottom:12px;line-height:1.2;}
+.tarefa-title em{color:var(--gold);font-style:italic;}
+.tarefa-body{font-size:15px;color:var(--dim);line-height:1.7;position:relative;z-index:1;}
+.tarefa-badge{
+  display:inline-block;margin-top:16px;
+  background:rgba(200,168,75,0.12);border:1px solid rgba(200,168,75,.25);
+  padding:5px 14px;font-family:'Fira Code',monospace;
+  font-size:11px;color:var(--gold);letter-spacing:1px;
+}
+
+/* ── FASES ── */
+.fases{display:flex;flex-direction:column;gap:0;}
+.fase{display:grid;grid-template-columns:120px 1fr;border-bottom:1px solid var(--line2);padding:44px 0;}
+.fase:last-child{border-bottom:none;}
+.fase-left{display:flex;flex-direction:column;align-items:flex-end;padding-right:36px;border-right:1px solid var(--line2);}
+.fase-n{font-family:'Lora',serif;font-size:60px;font-weight:700;color:rgba(200,168,75,0.1);line-height:1;}
+.fase-m{font-family:'Fira Code',monospace;font-size:10px;letter-spacing:2px;color:var(--gold3);text-align:right;margin-top:6px;}
+.fase-badge{margin-top:14px;padding:6px 10px;background:rgba(200,168,75,0.08);border:1px solid var(--line);font-family:'Fira Code',monospace;font-size:10px;color:var(--gold);text-align:center;line-height:1.6;}
+.fase-right{padding-left:40px;}
+.fase-title{font-family:'Lora',serif;font-size:24px;font-weight:700;margin-bottom:6px;}
+.fase-sub{font-family:'Fira Code',monospace;font-size:12px;color:var(--gold3);letter-spacing:1px;margin-bottom:22px;}
+.acoes{display:flex;flex-direction:column;gap:12px;}
+.acao{display:flex;gap:16px;align-items:flex-start;font-size:16px;color:var(--cream2);line-height:1.65;}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--gold);flex-shrink:0;margin-top:9px;}
+.dot.d{background:var(--dim);}
+.dot.g{background:var(--green2);}
+.entrega{margin-top:20px;background:var(--ink4);border-left:3px solid var(--gold);padding:14px 20px;font-family:'Fira Code',monospace;font-size:12px;color:var(--gold);line-height:1.7;}
+.entrega span{color:var(--dim);}
+
+/* ── REMUNERAÇÃO ── */
+.rem-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--line2);margin-bottom:32px;}
+.rem-box{background:var(--ink2);padding:36px 28px;position:relative;}
+.rem-box.atual{border-top:3px solid var(--gold3);}
+.rem-box.meta1{border-top:3px solid var(--gold);}
+.rem-box.meta2{border-top:3px solid var(--green2);}
+.rem-tag{font-family:'Fira Code',monospace;font-size:11px;letter-spacing:2px;text-transform:uppercase;margin-bottom:16px;}
+.rem-tag.atual{color:var(--gold3);}
+.rem-tag.m1{color:var(--gold);}
+.rem-tag.m2{color:var(--green2);}
+.rem-val{font-family:'Lora',serif;font-size:48px;font-weight:700;color:var(--gold);line-height:1;margin-bottom:8px;}
+.rem-val.g{color:var(--green2);}
+.rem-periodo{font-size:14px;color:var(--dim);margin-bottom:16px;}
+.rem-cond{font-size:15px;color:var(--cream2);line-height:1.6;padding-top:16px;border-top:1px solid var(--line2);}
+.rem-ex{margin-top:12px;background:var(--ink4);border-left:2px solid var(--green2);padding:10px 16px;font-size:13px;color:var(--green2);line-height:1.6;}
+
+/* ── CENÁRIOS ── */
+.cen-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--line2);margin-bottom:16px;}
+.cen-box{background:var(--ink2);padding:36px 32px;}
+.cen-label{font-family:'Fira Code',monospace;font-size:11px;letter-spacing:2px;text-transform:uppercase;margin-bottom:24px;}
+.cen-label.cons{color:var(--dim);}
+.cen-label.otim{color:var(--gold);}
+.cen-row{display:flex;justify-content:space-between;align-items:baseline;padding:13px 0;border-bottom:1px solid var(--line2);font-size:15.5px;}
+.cen-row:last-child{border-bottom:none;}
+.cen-row .lbl{color:var(--dim);}
+.cen-row .val{font-family:'Lora',serif;font-size:21px;font-weight:700;color:var(--gold);}
+.cen-row .val.g{color:var(--green2);}
+.cen-total{margin-top:20px;padding-top:20px;border-top:1px solid var(--gold3);display:flex;justify-content:space-between;align-items:baseline;}
+.cen-total .lbl{font-weight:700;color:var(--cream);font-size:16px;}
+.cen-total .val{font-family:'Lora',serif;font-size:34px;font-weight:700;}
+.cen-total .val.cons{color:var(--dim);}
+.cen-total .val.otim{color:var(--green2);}
+.cen-nota{font-size:13.5px;color:var(--dim);margin-top:16px;line-height:1.7;}
+
+/* ── ENCERRAMENTO ── */
+.close{
+  background:var(--ink2);border-top:4px solid var(--gold);
+  padding:72px 80px;text-align:center;
+  position:relative;overflow:hidden;
+}
+.close::before{
+  content:'SINVESCO';
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  font-family:'Lora',serif;font-size:180px;font-weight:700;
+  color:rgba(200,168,75,0.03);white-space:nowrap;pointer-events:none;
+}
+.close h2{position:relative;margin-bottom:20px;}
+.close p{color:var(--dim);max-width:560px;margin:0 auto 48px;font-size:17px;line-height:1.8;position:relative;}
+
+.tarefas-close{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:2px;background:var(--line2);
+  max-width:860px;margin:0 auto;position:relative;
+}
+.tc{background:var(--ink3);padding:32px 26px;text-align:left;}
+.tc-n{font-family:'Fira Code',monospace;font-size:11px;letter-spacing:2px;color:var(--gold3);text-transform:uppercase;margin-bottom:12px;}
+.tc-title{font-family:'Lora',serif;font-size:20px;font-weight:700;margin-bottom:10px;line-height:1.2;}
+.tc-title em{color:var(--gold);font-style:italic;}
+.tc-body{font-size:14px;color:var(--dim);line-height:1.7;}
+
+/* ── FOOTER ── */
+footer{
+  background:var(--ink);border-top:1px solid var(--line2);
+  padding:24px 80px;
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;
+}
+.flogo{font-family:'Lora',serif;font-size:22px;font-weight:700;letter-spacing:5px;color:var(--gold);}
+.finfo{font-family:'Fira Code',monospace;font-size:11px;color:var(--dim);letter-spacing:1px;text-align:right;line-height:1.9;}
+
+/* ── PRINT / PDF ── */
+@media print{
+  .pdf-btn-wrap{display:none;}
+  body{background:white;color:#111;font-size:13px;}
+  .cover{background:#111;min-height:auto;page-break-after:always;}
+  .cover-grid,.cover-glow{display:none;}
+}
+
+@media(max-width:768px){
+  .cover-main,.section,.close,footer{padding-left:24px;padding-right:24px;}
+  .cover-foot{padding:20px 24px;}
+  .logica,.tarefas,.nums,.escopo-grid,.rem-grid,.cen-grid,.tarefas-close{grid-template-columns:1fr;}
+  .logica-arr{display:none;}
+  .fase{grid-template-columns:1fr;}
+  .fase-left{flex-direction:row;align-items:center;gap:12px;border-right:none;border-bottom:1px solid var(--line2);padding-right:0;padding-bottom:16px;}
+  .fase-right{padding-left:0;padding-top:16px;}
+}
+</style>
+</head>
+<body>
+
+<!-- BOTÃO PDF -->
+<div class="pdf-btn-wrap">
+  <button class="pdf-btn" onclick="gerarPDF()">
+    <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm-1 1.5L18.5 9H13V3.5zM12 17v-4h1.5l-2.5 4-2.5-4H10v4H8.5v-6h1.8l1.7 2.8 1.7-2.8h1.8v6H12z"/><path d="M8.5 11h7v1.5h-7z" opacity=".3"/></svg>
+    Baixar PDF
+  </button>
+</div>
+
+<!-- CAPA -->
+<div class="cover" id="doc">
+  <div class="cover-grid"></div>
+  <div class="cover-glow"></div>
+  <div class="cover-bar"></div>
+
+  <div class="cover-main">
+    <div class="cover-tag">Proposta de Trabalho · SINVESCO · 2026</div>
+    <h1 class="cover-title">
+      <span class="t1">Proposta de</span>
+      <span class="t2">Captação e Crescimento</span>
+      <span class="t3">Novos associados · Patrocinadores · Conteúdo digital</span>
+    </h1>
+    <p class="cover-desc">
+      Plano estruturado de trabalho para crescimento da base de associados e atração de investidores — executado via Instagram, WhatsApp e produção de conteúdo.
+    </p>
+    <div class="cover-chips">
+      <div class="chip">Base atual: <strong>86 associados</strong></div>
+      <div class="chip">Meta fase 1: <strong>100 associados</strong></div>
+      <div class="chip">Meta final: <strong>200 associados</strong></div>
+      <div class="chip">Início: <strong>R$ 1.200/mês</strong></div>
+    </div>
+  </div>
+
+  <div class="cover-foot">
+    <div class="cover-logo">SINVESCO</div>
+    <div class="cover-info">
+      Sindicato das Indústrias do Vestuário<br>
+      de Colatina e Região · Espírito Santo<br>
+      sinvesco.com.br · @sinvesco.es
+    </div>
+  </div>
+</div>
+
+<!-- 01 LÓGICA -->
+<div class="section-alt">
+<div class="section">
+  <div class="sec-tag"><span class="sec-n">01</span><div class="sec-line"></div><span class="sec-name">A Lógica do Plano</span></div>
+  <h2>Por que <em>100 associados</em> primeiro</h2>
+
+  <div class="logica">
+    <div class="logica-card">
+      <div class="logica-num">1</div>
+      <div class="logica-icon">🏭</div>
+      <div class="logica-title">Fortalecer a base</div>
+      <div class="logica-body">Crescer de 86 para 100+ associados com conteúdo consistente no Instagram e abordagem direta pelo WhatsApp — mostrando resultados reais dos projetos do SINVESCO.</div>
+    </div>
+    <div class="logica-arr">→</div>
+    <div class="logica-card">
+      <div class="logica-num">2</div>
+      <div class="logica-icon">📊</div>
+      <div class="logica-title">Ter números sólidos</div>
+      <div class="logica-body">Com 100+ empresas associadas e uma base estimada de 800+ colaboradores na região, o SINVESCO passa a ter argumento real para apresentar a patrocinadores e investidores.</div>
+    </div>
+    <div class="logica-arr">→</div>
+    <div class="logica-card">
+      <div class="logica-num">3</div>
+      <div class="logica-icon">🤝</div>
+      <div class="logica-title">Atrair investidores</div>
+      <div class="logica-body">Apresentar o SINVESCO a supermercados, clínicas, faculdades e parceiros com dados reais em mãos. O patrocinador compra acesso a clientes reais — não apenas visibilidade.</div>
+    </div>
+  </div>
+
+  <div class="nums">
+    <div class="num-box">
+      <div class="num-val">86</div>
+      <div class="num-lbl">Associados hoje</div>
+    </div>
+    <div class="num-box">
+      <div class="num-val">100 → 200</div>
+      <div class="num-lbl">Metas do plano</div>
+    </div>
+    <div class="num-box">
+      <div class="num-val g">800+</div>
+      <div class="num-lbl">Colaboradores estimados na base atual</div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- 02 ESCOPO -->
+<div class="section">
+  <div class="sec-tag"><span class="sec-n">02</span><div class="sec-line"></div><span class="sec-name">Escopo do Trabalho</span></div>
+  <h2>O que cada parte <em>entrega</em></h2>
+
+  <div class="escopo-grid">
+    <div class="escopo-box">
+      <div class="escopo-label">Responsabilidade do Profissional</div>
+      <div class="escopo-items">
+        <div class="escopo-item">
+          <div class="escopo-dot"></div>
+          <div class="escopo-text">Estratégia de captação de associados e patrocinadores
+            <div class="escopo-sub">Planejamento, abordagem e acompanhamento de resultados</div>
+          </div>
+        </div>
+        <div class="escopo-item">
+          <div class="escopo-dot"></div>
+          <div class="escopo-text">Produção de posts, Reels e Stories para o Instagram
+            <div class="escopo-sub">Conteúdo consistente — mínimo 3 publicações por semana</div>
+          </div>
+        </div>
+        <div class="escopo-item">
+          <div class="escopo-dot"></div>
+          <div class="escopo-text">Tratamento de fotos para publicação rotineira
+            <div class="escopo-sub">Edição e padronização visual das imagens fornecidas pelo SINVESCO</div>
+          </div>
+        </div>
+        <div class="escopo-item">
+          <div class="escopo-dot"></div>
+          <div class="escopo-text">Montagem de vídeos para redes sociais
+            <div class="escopo-sub">Reels, Stories e vídeos institucionais com material fornecido</div>
+          </div>
+        </div>
+        <div class="escopo-item">
+          <div class="escopo-dot"></div>
+          <div class="escopo-text">Produção do material informativo para WhatsApp
+            <div class="escopo-sub">PDF e imagens prontos para disparo pelo comercial do SINVESCO</div>
+          </div>
+        </div>
+        <div class="escopo-item">
+          <div class="escopo-dot"></div>
+          <div class="escopo-text">Gestão do tráfego pago (Instagram e Facebook Ads)
+            <div class="escopo-sub">Configuração e operação das campanhas — investimento pago diretamente pelo SINVESCO na plataforma</div>
+          </div>
+        </div>
+        <div class="escopo-item">
+          <div class="escopo-dot"></div>
+          <div class="escopo-text">Transcrição de áudios de reuniões e produção de atas
+            <div class="escopo-sub">Sob demanda — SINVESCO grava e envia o áudio, profissional entrega a ata formatada</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="escopo-box" style="border-left:1px solid var(--line2);">
+      <div class="escopo-label" style="color:var(--green2);">Responsabilidade do SINVESCO</div>
+      <div class="escopo-items">
+        <div class="escopo-item">
+          <div class="escopo-dot sinv"></div>
+          <div class="escopo-text">Fornecimento de imagens e vídeos dos projetos e eventos
+            <div class="escopo-sub">Fotos e vídeos das ações do sindicato para uso na produção de conteúdo</div>
+          </div>
+        </div>
+        <div class="escopo-item">
+          <div class="escopo-dot sinv"></div>
+          <div class="escopo-text">Informações atualizadas sobre projetos e resultados
+            <div class="escopo-sub">Dados, números e novidades para alimentar o conteúdo digital</div>
+          </div>
+        </div>
+        <div class="escopo-item">
+          <div class="escopo-dot sinv"></div>
+          <div class="escopo-text">Disparo dos materiais pelo comercial (Elder)
+            <div class="escopo-sub">Envio dos informativos e mensagens pela lista de transmissão do SINVESCO</div>
+          </div>
+        </div>
+        <div class="escopo-item">
+          <div class="escopo-dot sinv"></div>
+          <div class="escopo-text">Pagamento do tráfego pago direto na plataforma
+            <div class="escopo-sub">Via boleto ou cartão — sem repasse de verba em dinheiro</div>
+          </div>
+        </div>
+        <div class="escopo-item">
+          <div class="escopo-dot sinv"></div>
+          <div class="escopo-text">Demais investimentos necessários para execução
+            <div class="escopo-sub">Ferramentas, plataformas e custos operacionais das ações</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 03 TAREFAS -->
+<div class="section-alt">
+<div class="section">
+  <div class="sec-tag"><span class="sec-n">03</span><div class="sec-line"></div><span class="sec-name">As 3 Tarefas</span></div>
+  <h2>O que será <em>executado</em></h2>
+
+  <div class="tarefas">
+    <div class="tarefa">
+      <div class="tarefa-num">1</div>
+      <div class="tarefa-tag">Tarefa 1 · Prioridade imediata</div>
+      <div class="tarefa-title">Chegar a <em>100</em> associados</div>
+      <div class="tarefa-body">Crescer a base atual de 86 para 100+ associados via produção de conteúdo no Instagram e abordagem direta pelo WhatsApp. Mostrar os projetos, resultados e benefícios reais do SINVESCO.</div>
+      <div class="tarefa-badge">Instagram + WhatsApp + Informativo</div>
+    </div>
+    <div class="tarefa">
+      <div class="tarefa-num">2</div>
+      <div class="tarefa-tag">Tarefa 2 · Após atingir 100</div>
+      <div class="tarefa-title">Alcançar <em>patrocinadores</em></div>
+      <div class="tarefa-body">Com 100+ associados em mãos, apresentar o SINVESCO a investidores estratégicos — supermercados, saúde, educação e alimentação — com dados reais de alcance e impacto. Mantendo o esforço de crescimento da base.</div>
+      <div class="tarefa-badge">Proposta de patrocínio + Clube de Benefícios</div>
+    </div>
+    <div class="tarefa destaque">
+      <div class="tarefa-num">3</div>
+      <div class="tarefa-tag">Tarefa 3 · Meta até Dezembro/2026</div>
+      <div class="tarefa-title">Chegar a <em>200</em> associados</div>
+      <div class="tarefa-body">Com a base de patrocinadores ativa e o SINVESCO mais visível e relevante na região, manter o esforço contínuo de captação digital para dobrar a base de associados até o final de 2026.</div>
+      <div class="tarefa-badge">Meta: Dezembro de 2026</div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- 04 FASES -->
+<div class="section">
+  <div class="sec-tag"><span class="sec-n">04</span><div class="sec-line"></div><span class="sec-name">Plano de Execução</span></div>
+  <h2>O que acontece <em>em cada fase</em></h2>
+
+  <div class="fases">
+
+    <div class="fase">
+      <div class="fase-left">
+        <div class="fase-n">1</div>
+        <div class="fase-m">Semanas 1–2</div>
+        <div class="fase-badge">Estruturar<br>antes de<br>captar</div>
+      </div>
+      <div class="fase-right">
+        <div class="fase-title">Preparação — Material e Base</div>
+        <div class="fase-sub">Organizar tudo antes de sair captando</div>
+        <div class="acoes">
+          <div class="acao"><div class="dot"></div><div>Solicitar ao SINVESCO o kit de materiais: fotos dos projetos, vídeos dos eventos (Denim Meeting, Academia, Escola do Vestuário), números e resultados já alcançados</div></div>
+          <div class="acao"><div class="dot"></div><div>Produzir o <strong>informativo visual</strong> do SINVESCO — PDF ou carrossel para WhatsApp com benefícios de ser associado, projetos ativos e como se associar</div></div>
+          <div class="acao"><div class="dot"></div><div>Planejar o calendário de conteúdo do Instagram — 3 posts por semana usando os projetos e resultados existentes</div></div>
+          <div class="acao"><div class="dot g"></div><div>Alinhar com o comercial (Elder) o fluxo de disparo — quando e como os materiais serão enviados pela lista de transmissão</div></div>
+          <div class="acao"><div class="dot d"></div><div>Mapear os contatos da planilha de empresas como lista de prospecção pelo WhatsApp</div></div>
+        </div>
+        <div class="entrega"><span>Entrega → </span>Informativo pronto · Calendário de conteúdo · Fluxo com o Elder alinhado · Lista de prospects organizada</div>
+      </div>
+    </div>
+
+    <div class="fase">
+      <div class="fase-left">
+        <div class="fase-n">2</div>
+        <div class="fase-m">Mês 1–3</div>
+        <div class="fase-badge">Meta:<br>100<br>associados</div>
+      </div>
+      <div class="fase-right">
+        <div class="fase-title">Captação Ativa — Tarefa 1</div>
+        <div class="fase-sub">Instagram e WhatsApp como canais principais</div>
+        <div class="acoes">
+          <div class="acao"><div class="dot"></div><div>Publicar conteúdo consistente no Instagram — fotos tratadas, Reels com bastidores dos projetos e cases de associados. Foco em mostrar resultado real, não apenas divulgação</div></div>
+          <div class="acao"><div class="dot"></div><div>Abordagem direta pelo WhatsApp às empresas da região ainda não associadas — enviar informativo, apresentar benefícios e convidar para associação</div></div>
+          <div class="acao"><div class="dot g"></div><div>Ativar programa de indicação — associado que indica uma empresa nova recebe um benefício (mês grátis ou acesso a curso)</div></div>
+          <div class="acao"><div class="dot"></div><div>Envio mensal do informativo pela lista de transmissão — Elder dispara, material produzido pelo profissional</div></div>
+          <div class="acao"><div class="dot d"></div><div>Gestão do tráfego pago para ampliar o alcance dos melhores posts — investimento pago diretamente pelo SINVESCO na plataforma</div></div>
+        </div>
+        <div class="entrega"><span>Entrega → </span>Chegar a 100 associados · Relatório mensal de ações realizadas e resultados</div>
+      </div>
+    </div>
+
+    <div class="fase">
+      <div class="fase-left">
+        <div class="fase-n">3</div>
+        <div class="fase-m">Mês 3–5</div>
+        <div class="fase-badge">Foco:<br>patrocí-<br>nadores</div>
+      </div>
+      <div class="fase-right">
+        <div class="fase-title">Atração de Patrocinadores — Tarefa 2</div>
+        <div class="fase-sub">Com 100+ associados — agora os números falam</div>
+        <div class="acoes">
+          <div class="acao"><div class="dot g"></div><div>Montar a proposta de patrocínio com dados reais: 100+ empresas, 800+ colaboradores, alcance digital. Apresentar as cotas de investimento com contrapartidas claras</div></div>
+          <div class="acao"><div class="dot g"></div><div>Abordar supermercado da região — argumento: acesso a 800+ colaboradores como clientes. Proposta de desconto para colaboradores via CPF cadastrado</div></div>
+          <div class="acao"><div class="dot"></div><div>Abordar parceiros de saúde, educação e alimentação com a mesma lógica de acesso à base de colaboradores</div></div>
+          <div class="acao"><div class="dot d"></div><div>Continuar produção de conteúdo e captação de novos associados em paralelo — a base não para de crescer</div></div>
+        </div>
+        <div class="entrega"><span>Entrega → </span>Proposta de patrocínio pronta · Reuniões realizadas · Meta: 1 novo patrocinador fechado</div>
+      </div>
+    </div>
+
+    <div class="fase">
+      <div class="fase-left">
+        <div class="fase-n">4</div>
+        <div class="fase-m">Mês 5–12</div>
+        <div class="fase-badge">Meta:<br>200 até<br>Dez/26</div>
+      </div>
+      <div class="fase-right">
+        <div class="fase-title">Crescimento Contínuo — Tarefa 3</div>
+        <div class="fase-sub">Manter o ritmo até dobrar a base</div>
+        <div class="acoes">
+          <div class="acao"><div class="dot"></div><div>Com o SINVESCO mais visível, relevante e com patrocinadores ativos, a captação de novos associados fica mais fácil — o conteúdo e a reputação trabalham juntos</div></div>
+          <div class="acao"><div class="dot"></div><div>Continuar produção de conteúdo semanal, informativos mensais e gestão do tráfego pago</div></div>
+          <div class="acao"><div class="dot g"></div><div>Ampliar o Clube de Benefícios com novos parceiros — quanto mais benefícios para os colaboradores, mais empresas querem se associar</div></div>
+          <div class="acao"><div class="dot d"></div><div>Relatório de resultado a cada mês — associados captados, alcance digital, patrocinadores ativos e próximos passos</div></div>
+        </div>
+        <div class="entrega"><span>Meta final → </span>200 associados até Dezembro de 2026 · Base de patrocinadores consolidada</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- 05 REMUNERAÇÃO -->
+<div class="section-alt">
+<div class="section">
+  <div class="sec-tag"><span class="sec-n">05</span><div class="sec-line"></div><span class="sec-name">Remuneração</span></div>
+  <h2>Como evolui <em>o pagamento</em></h2>
+
+  <div class="rem-grid">
+    <div class="rem-box atual">
+      <div class="rem-tag atual">Início imediato</div>
+      <div class="rem-val">R$ 1.200</div>
+      <div class="rem-periodo">por mês · valor fixo</div>
+      <div class="rem-cond">
+        Produção de conteúdo, material para WhatsApp, gestão de tráfego pago, tratamento de fotos, montagem de vídeos e transcrição de atas sob demanda.
+      </div>
+    </div>
+    <div class="rem-box meta1">
+      <div class="rem-tag m1">Ao atingir 100 associados</div>
+      <div class="rem-val">R$ 1.500</div>
+      <div class="rem-periodo">por mês · reajuste fixo</div>
+      <div class="rem-cond">
+        Reajuste automático ao comprovar a chegada a 100 associados ativos. Todas as entregas anteriores mantidas com o novo valor.
+      </div>
+    </div>
+    <div class="rem-box meta2">
+      <div class="rem-tag m2">A partir do 1º novo patrocinador</div>
+      <div class="rem-val g">R$ 1.500</div>
+      <div class="rem-periodo">fixo + 10% de comissão</div>
+      <div class="rem-cond">
+        10% do valor mensal de cada novo patrocinador captado a partir desta proposta. Patrocinadores já existentes (Shopping Moda Brasil e CRESOL) não entram na comissão.
+      </div>
+      <div class="rem-ex">
+        Exemplo: 1 supermercado a R$ 2.000/mês<br>
+        → +R$ 200/mês de comissão<br>
+        → Total: R$ 1.700/mês
+      </div>
+    </div>
+  </div>
+
+  <div style="background:var(--ink3);border:1px solid var(--line);border-left:4px solid var(--gold);padding:28px 30px;">
+    <div style="font-family:'Fira Code',monospace;font-size:12px;letter-spacing:2px;color:var(--gold);margin-bottom:14px;">▸ EXEMPLO DE EVOLUÇÃO</div>
+    <div style="font-size:16px;color:var(--cream2);line-height:1.9;">
+      Início: <strong style="color:var(--gold)">R$ 1.200/mês</strong> &nbsp;→&nbsp;
+      Ao chegar em 100 associados: <strong style="color:var(--gold)">R$ 1.500/mês</strong> &nbsp;→&nbsp;
+      Com 2 patrocinadores novos (R$ 2.000 + R$ 1.000): <strong style="color:var(--green2)">R$ 1.800/mês</strong>
+    </div>
+    <div style="font-size:14px;color:var(--dim);margin-top:10px;">A comissão é recorrente — enquanto o patrocinador estiver ativo, a comissão é paga mensalmente.</div>
+  </div>
+</div>
+</div>
+
+<!-- 06 PROJEÇÃO -->
+<div class="section">
+  <div class="sec-tag"><span class="sec-n">06</span><div class="sec-line"></div><span class="sec-name">Projeção para o SINVESCO</span></div>
+  <h2>O que o SINVESCO <em>pode alcançar</em></h2>
+
+  <div style="background:var(--ink3);border:1px solid var(--line);border-left:4px solid var(--gold3);padding:28px 30px;margin-bottom:32px;">
+    <div style="font-family:'Fira Code',monospace;font-size:12px;letter-spacing:2px;color:var(--gold3);margin-bottom:14px;">▸ SITUAÇÃO ATUAL — o que já existe</div>
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--line2);padding-bottom:10px;font-size:16px;">
+        <span style="color:var(--dim);">86 associados ativos — contribuição estimada</span>
+        <span style="font-family:'Lora',serif;font-size:20px;font-weight:700;color:var(--gold);">~R$ 8.800</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--line2);padding-bottom:10px;font-size:16px;">
+        <span style="color:var(--dim);">Shopping Moda Brasil — patrocinador ativo</span>
+        <span style="font-family:'Lora',serif;font-size:20px;font-weight:700;color:var(--gold);">R$ 2.000</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;padding-bottom:0;font-size:16px;">
+        <span style="color:var(--dim);">Banco CRESOL — patrocinador ativo</span>
+        <span style="font-family:'Lora',serif;font-size:20px;font-weight:700;color:var(--gold);">R$ 2.000</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;border-top:1px solid var(--gold3);margin-top:6px;padding-top:16px;font-size:16px;">
+        <span style="color:var(--cream);font-weight:700;">Receita total mensal hoje</span>
+        <span style="font-family:'Lora',serif;font-size:28px;font-weight:700;color:var(--cream);">~R$ 12.800</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="cen-grid">
+    <div class="cen-box">
+      <div class="cen-label cons">▸ Cenário Conservador</div>
+      <div class="cen-row"><span class="lbl">Crescimento até 100 associados</span><span class="val">+R$ 1.200</span></div>
+      <div class="cen-row"><span class="lbl">Patrocinadores atuais (2)</span><span class="val">R$ 4.000</span></div>
+      <div class="cen-row"><span class="lbl">1 novo patrocinador</span><span class="val">+R$ 2.000</span></div>
+      <div class="cen-row"><span class="lbl">Base de 100 associados</span><span class="val">~R$ 10.000</span></div>
+      <div class="cen-total">
+        <span class="lbl">Total mensal estimado</span>
+        <span class="val cons">~R$ 17.200</span>
+      </div>
+      <p class="cen-nota">Crescimento sólido e sustentável. Depende apenas de chegar a 100 associados e fechar 1 patrocinador — executável.</p>
+    </div>
+    <div class="cen-box">
+      <div class="cen-label otim">▸ Cenário Otimista — com Clube ativo</div>
+      <div class="cen-row"><span class="lbl">200 associados + Mantenedoras</span><span class="val g">+R$ 8.000</span></div>
+      <div class="cen-row"><span class="lbl">Patrocinadores atuais (2)</span><span class="val">R$ 4.000</span></div>
+      <div class="cen-row"><span class="lbl">3–4 novos patrocinadores</span><span class="val g">+R$ 6.000</span></div>
+      <div class="cen-row"><span class="lbl">Base de associados atual</span><span class="val">~R$ 8.800</span></div>
+      <div class="cen-total">
+        <span class="lbl">Total mensal estimado</span>
+        <span class="val otim">~R$ 26.800</span>
+      </div>
+      <p class="cen-nota">Possível — não garantido. Depende de atingir 200 associados e fechar múltiplos patrocinadores até dezembro/2026.</p>
+    </div>
+  </div>
+  <p style="font-size:13px;color:var(--dim);font-family:'Fira Code',monospace;margin-top:8px;">* Receita atual estimada — valores exatos dependem de auditoria da base por categoria. Nenhuma meta de receita é garantida. Este documento apresenta o potencial de crescimento.</p>
+</div>
+
+<!-- ENCERRAMENTO -->
+<div class="close">
+  <h2>Um plano real,<br><em>sem promessas vazias.</em></h2>
+  <p>O compromisso é com a execução — conteúdo consistente, abordagem ativa e relatório mensal de tudo que foi feito. Os resultados dependem do trabalho conjunto entre o profissional e o SINVESCO.</p>
+
+  <div class="tarefas-close">
+    <div class="tc">
+      <div class="tc-n">Tarefa 1</div>
+      <div class="tc-title">Chegar a <em>100</em> associados</div>
+      <div class="tc-body">Instagram + WhatsApp + informativo. Conteúdo consistente mostrando resultados reais.</div>
+    </div>
+    <div class="tc" style="border-left:1px solid var(--line2);">
+      <div class="tc-n">Tarefa 2</div>
+      <div class="tc-title">Alcançar <em>patrocinadores</em></div>
+      <div class="tc-body">Com 100+ associados, apresentar o SINVESCO a investidores com dados reais na mão.</div>
+    </div>
+    <div class="tc" style="border-left:1px solid var(--line2);border-top:2px solid var(--gold);">
+      <div class="tc-n">Tarefa 3 · Meta</div>
+      <div class="tc-title">Chegar a <em>200</em> associados</div>
+      <div class="tc-body">Manter o esforço de captação contínua. Meta: dezembro de 2026.</div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="flogo">SINVESCO</div>
+  <div class="finfo">Sindicato das Indústrias do Vestuário de Colatina e Região · ES<br>sinvesco.com.br · @sinvesco.es · (27) 99958-9575</div>
+</footer>
+
+<script>
+function gerarPDF() {
+  const btn = document.querySelector('.pdf-btn-wrap');
+  btn.style.display = 'none';
+
+  const opt = {
+    margin: 0,
+    filename: 'SINVESCO-Proposta-2026.pdf',
+    image: { type: 'jpeg', quality: 0.98 },
+    html2canvas: { scale: 2, useCORS: true, backgroundColor: '#0F0F0D' },
+    jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+    pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
+  };
+
+  html2pdf().set(opt).from(document.body).save().then(() => {
+    btn.style.display = 'block';
+  });
+}
+</script>
+
+</body>
+</html>
